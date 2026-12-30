@@ -442,21 +442,6 @@
   .pick-toggle.on .pick-word{color:var(--red)}
   @media (max-width:640px){.pick-panel{padding:18px 16px}}
 
-  .pick-entry-wrap{display:flex;justify-content:flex-end;margin-bottom:16px}
-  body.client-mode .pick-entry-wrap,body.pick-mode .pick-entry-wrap{display:none}
-  .pick-entry{
-    font-family:var(--sans);font-size:13.5px;font-weight:500;
-    color:var(--ink-soft);background:var(--surface);
-    border:1px solid var(--border);border-radius:999px;
-    padding:9px 18px;min-height:42px;cursor:pointer;
-    transition:border-color .15s ease,color .15s ease;
-  }
-  .pick-entry:hover{border-color:var(--brown);color:var(--brown)}
-  .pick-entry:active{transform:scale(.98)}
-  @media (max-width:640px){
-    .pick-entry-wrap{justify-content:stretch}
-    .pick-entry{flex:1}
-  }
 
   body.pick-mode .card{cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
   body.pick-mode .card.picked{border-color:var(--red);background:var(--picked-bg)}
@@ -608,10 +593,6 @@
     <main>
       <section class="selection" id="selection" aria-live="polite"></section>
 
-      <div class="pick-entry-wrap" id="pick-entry-wrap">
-        <button class="pick-entry" id="pick-entry" type="button">＋ サンプルを選んで専用リンクを作る</button>
-      </div>
-
       <div class="samples-head">
         <h2 id="samples-title">ボイスサンプル</h2>
         <span class="count" id="count"></span>
@@ -728,8 +709,6 @@
     npToggle: document.getElementById("np-toggle"),
     npNext: document.getElementById("np-next"),
     npProgress: document.getElementById("np-progress"),
-    pickEntry: document.getElementById("pick-entry"),
-    pickEntryWrap: document.getElementById("pick-entry-wrap"),
     layout: document.getElementById("layout"),
     ownerTabs: document.getElementById("owner-tabs"),
     ownerExit: document.getElementById("owner-exit"),
@@ -853,7 +832,6 @@
     }
     showLoading();
     var slug = params.get("s");
-    if (slug) els.pickEntryWrap.style.display = "none";
     var selectionP = slug
       ? fetchWithTimeout(SUPABASE_URL + "/rest/v1/rpc/get_selection", {
             method: "POST",
@@ -1762,7 +1740,6 @@
     });
   })();
 
-  els.pickEntry.addEventListener("click", initPickMode);
   els.npToggle.innerHTML = ICON_PLAY;
   // イラストは Supabase Storage の公開URLを参照する（index.html 単体で
   // 公開しても表示される）。読み込めないときは壊れた表示を残さず隠す。
