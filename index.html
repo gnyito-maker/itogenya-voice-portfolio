@@ -51,6 +51,63 @@
   @media (max-width:900px){
     .layout{grid-template-columns:1fr;gap:40px;padding:24px 0 56px}
   }
+  body.owner-mode .layout{padding-top:30px}
+  @media (max-width:900px){body.owner-mode .layout{padding-top:22px}}
+
+  /* ---------- owner tabs (prototype: dark-brown bar, tan selected tab) ---------- */
+  .owner-tabs[hidden]{display:none}
+  body.client-mode .owner-tabs{display:none!important}
+  .owner-tabs{
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+    margin-top:26px;padding:6px;
+    background:#241c15;border:1px solid var(--bronze-line);border-radius:999px;
+  }
+  .owner-tab{
+    font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.5;letter-spacing:.03em;
+    color:var(--ink);background:transparent;border:1px solid transparent;border-radius:999px;
+    padding:9px 24px;min-height:45px;cursor:pointer;
+    transition:background .13s ease,color .13s ease,border-color .13s ease;
+  }
+  .owner-tab:hover{background:var(--surface-alt)}
+  .owner-tab:focus-visible,.owner-exit:focus-visible{outline:2px solid var(--brown-deep);outline-offset:2px}
+  .owner-tab.on{background:var(--brown);border-color:var(--brown);color:var(--on-brown);font-weight:700}
+  .owner-tab.on:hover{background:var(--brown-deep)}
+  .owner-exit{
+    margin-left:auto;font-family:var(--sans);font-size:12.5px;color:var(--dim);
+    background:none;border:none;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  .owner-exit:hover{color:var(--ink)}
+  @media (max-width:640px){
+    .owner-tabs{margin-top:16px;border-radius:22px;padding:6px}
+    .owner-tab{flex:1 1 auto;font-size:14px;padding:8px 10px;min-height:43px}
+    .owner-exit{flex:1 1 100%;text-align:right;padding:4px 12px 6px;min-height:32px}
+  }
+
+  /* ---------- sample management (owner only, read-only list) ---------- */
+  .manage-view[hidden]{display:none}
+  .manage-view{padding:36px 0 64px}
+  .manage-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .manage-head h2{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink)}
+  .manage-count{font-size:13px;color:var(--dim)}
+  .manage-guide{
+    margin-top:16px;background:var(--surface);border:1px solid var(--bronze-line);
+    border-radius:var(--radius);padding:16px 20px;font-size:15px;line-height:1.8;color:var(--ink-soft);
+  }
+  .manage-list{list-style:none;margin-top:24px;border-top:1px solid var(--border)}
+  .manage-item{
+    display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:baseline;
+    padding:14px 6px;border-bottom:1px solid var(--border);
+  }
+  .manage-no{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .manage-title{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);line-height:1.5}
+  .manage-genres{display:block;font-size:13.5px;color:var(--dim);line-height:1.7;margin-top:1px}
+  .manage-duration{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media (max-width:640px){
+    .manage-view{padding:28px 0 56px}
+    .manage-item{grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:13px 2px}
+    .manage-title{font-size:16px}
+  }
 
   /* ---------- profile (prototype: no card, illustration + type on ivory) ---------- */
   .profile{position:sticky;top:40px;min-width:0}
@@ -177,28 +234,30 @@
     body.client-mode .play-all{flex:1 1 100%;justify-content:center;margin-left:0}
   }
 
-  /* ---------- controls: genre chips / tag chips / search (prototype order) ---------- */
+  /* ---------- controls: prototype pill tags (genre row / voice-character row) ---------- */
   .controls[hidden]{display:none}
-  .controls{margin:24px 0 4px;display:flex;flex-direction:column;gap:12px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .controls{margin:32px 0 8px;display:flex;flex-direction:column;gap:20px}
+  .chips{display:flex;flex-wrap:wrap;gap:12px 10px}
   .chip{
-    font-family:var(--sans);font-size:14px;font-weight:500;line-height:1.5;
-    color:var(--ink);background:var(--bg);
-    border:1px solid var(--bronze-line);border-radius:999px;
-    padding:6px 16px;min-height:38px;cursor:pointer;
+    font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.5;letter-spacing:.02em;
+    color:var(--ink);background:#241c15;
+    border:1px solid rgba(201,154,104,.55);border-radius:999px;
+    padding:9px 21px;min-height:45px;cursor:pointer;
     transition:border-color .13s ease,background .13s ease,color .13s ease;
   }
-  .chip:hover{border-color:var(--brown)}
+  .chip:hover{border-color:var(--brown);background:var(--surface)}
+  .chip:focus-visible{outline:2px solid var(--brown-deep);outline-offset:3px}
   .chip.on{background:var(--brown);border-color:var(--brown);color:var(--on-brown);font-weight:600}
-  .tag-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .chip.on:hover{background:var(--brown-deep);border-color:var(--brown-deep)}
+  .tag-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 10px}
   .tag-row .chips{display:contents}
-  .filter-label{font-size:12px;font-weight:500;color:var(--dim);flex:none}
-  .chip.tag{
-    font-size:13px;background:var(--surface-alt);border-color:transparent;
-    padding:4px 12px;min-height:32px;
+  .filter-label{font-size:12.5px;font-weight:500;letter-spacing:.08em;color:var(--dim);flex:none;margin-right:2px}
+  .chip.tag{font-size:15px;padding:9px 20px;min-height:45px}
+  @media (max-width:640px){
+    .controls{margin-top:26px;gap:16px}
+    .chips,.tag-row{gap:10px 8px}
+    .chip,.chip.tag{font-size:14.5px;padding:8px 17px;min-height:43px}
   }
-  .chip.tag:hover{opacity:.8}
-  .chip.tag.on{background:var(--red);border-color:var(--red);color:var(--on-red);opacity:1}
   .search input{
     width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);
     background:var(--surface);border:1px solid var(--border);border-radius:8px;
@@ -492,7 +551,14 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="layout">
+  <nav class="owner-tabs" id="owner-tabs" aria-label="所有者メニュー" hidden>
+    <button class="owner-tab on" type="button" data-owner-tab="public" aria-pressed="true">公開ページ</button>
+    <button class="owner-tab" type="button" data-owner-tab="manage" aria-pressed="false">サンプル管理</button>
+    <button class="owner-tab" type="button" data-owner-tab="selection" aria-pressed="false">セレクション</button>
+    <button class="owner-exit" id="owner-exit" type="button">所有者表示を終了</button>
+  </nav>
+
+  <div class="layout" id="layout">
 
     <aside class="profile">
       <div class="name-row">
@@ -573,6 +639,15 @@
     </main>
   </div>
 
+  <section class="manage-view" id="manage-view" aria-label="サンプル管理" hidden>
+    <div class="manage-head">
+      <h2>サンプル管理</h2>
+      <span class="manage-count" id="manage-count"></span>
+    </div>
+    <p class="manage-guide">サンプルの追加・差し替えはMuéに音声ファイルを送ってください</p>
+    <ol class="manage-list" id="manage-list"></ol>
+  </section>
+
   <footer>
     <p class="f-name">イトーゲンヤ</p>
     <p>ナレーター ／ 朗読家 — Voice Portfolio</p>
@@ -624,7 +699,11 @@
     pickOrder: [],
     pickClient: "",
     pickMsg: "",
-    savedNormal: null
+    savedNormal: null,
+    owner: false,
+    ownerTab: "public",
+    manageMode: false,
+    ownerSamples: null
   };
 
   var audio = new Audio();
@@ -650,7 +729,13 @@
     npNext: document.getElementById("np-next"),
     npProgress: document.getElementById("np-progress"),
     pickEntry: document.getElementById("pick-entry"),
-    pickEntryWrap: document.getElementById("pick-entry-wrap")
+    pickEntryWrap: document.getElementById("pick-entry-wrap"),
+    layout: document.getElementById("layout"),
+    ownerTabs: document.getElementById("owner-tabs"),
+    ownerExit: document.getElementById("owner-exit"),
+    manageView: document.getElementById("manage-view"),
+    manageList: document.getElementById("manage-list"),
+    manageCount: document.getElementById("manage-count")
   };
 
   function esc(s){
@@ -791,10 +876,15 @@
     });
 
     Promise.all([samplesP, selectionP]).then(function(res){
-      if (state.pickMode) return;
       var samples = res[0] || [], selection = res[1];
+      var hasSelection = selection && Array.isArray(selection.sample_ids) && selection.sample_ids.length;
+      if (!hasSelection){
+        state.ownerSamples = samples.filter(function(s){ return s.visibility === "public"; });
+        if (state.manageMode) renderManage();
+      }
+      if (state.pickMode) return;
       els.state.innerHTML = "";
-      if (selection && Array.isArray(selection.sample_ids) && selection.sample_ids.length){
+      if (hasSelection){
         var byId = {};
         samples.forEach(function(s){ byId[s.id] = s; });
         state.all = selection.sample_ids.map(function(id){ return byId[id]; }).filter(Boolean);
@@ -802,7 +892,7 @@
         renderSelection(selection);
         els.samplesTitle.textContent = "おすすめサンプル";
       } else {
-        state.all = samples.filter(function(s){ return s.visibility === "public"; });
+        state.all = state.ownerSamples.slice();
         state.notes = {};
         if (slug) renderSelectionMissing();
       }
@@ -810,6 +900,8 @@
       els.controls.hidden = false;
       applyFilters();
     }).catch(function(){
+      if (!state.ownerSamples) state.ownerSamples = FALLBACK_SAMPLES.slice();
+      if (state.manageMode) renderManage();
       if (state.pickMode) return;
       if (FALLBACK_SAMPLES.length){
         els.state.innerHTML = "";
@@ -1175,6 +1267,101 @@
     }
   });
 
+  // ---- 所有者タブ（?owner=1 で有効化し、この端末に記憶する） ----
+  var OWNER_STORAGE_KEY = "itogenya-owner-v1";
+  function initOwnerTabs(){
+    var params = new URLSearchParams(window.location.search);
+    var idsParam = params.get("ids");
+    var clientView = idsParam !== null && idsParam.trim() !== "";
+    if (params.get("owner") === "1"){
+      try { window.localStorage.setItem(OWNER_STORAGE_KEY, "1"); } catch (e) { /* 保存できない環境では今回だけ表示する */ }
+      state.owner = !clientView;
+    } else {
+      try { state.owner = window.localStorage.getItem(OWNER_STORAGE_KEY) === "1" && !clientView; }
+      catch (e) { state.owner = false; }
+    }
+    if (state.owner) document.body.classList.add("owner-mode");
+    syncOwnerTabs();
+  }
+  function syncOwnerTabs(){
+    els.ownerTabs.hidden = !state.owner;
+    els.ownerTabs.querySelectorAll("[data-owner-tab]").forEach(function(btn){
+      var on = btn.getAttribute("data-owner-tab") === state.ownerTab;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function setOwnerTab(tab){
+    if (!state.owner) return;
+    if (tab === "selection"){
+      if (state.pickMode) return;
+      state.manageMode = false;
+      els.manageView.hidden = true;
+      els.layout.style.display = "";
+      initPickMode();
+      return;
+    }
+    if (state.pickMode) exitPickMode();
+    if (tab === "manage"){
+      state.ownerTab = "manage";
+      state.manageMode = true;
+      els.layout.style.display = "none";
+      els.manageView.hidden = false;
+      renderManage();
+    } else {
+      state.ownerTab = "public";
+      state.manageMode = false;
+      els.manageView.hidden = true;
+      els.layout.style.display = "";
+    }
+    syncOwnerTabs();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function exitOwnerMode(){
+    try { window.localStorage.removeItem(OWNER_STORAGE_KEY); } catch (e) { /* 消せなくても表示は終了する */ }
+    state.owner = false;
+    if (state.pickMode) exitPickMode();
+    state.ownerTab = "public";
+    state.manageMode = false;
+    els.manageView.hidden = true;
+    els.layout.style.display = "";
+    document.body.classList.remove("owner-mode");
+    syncOwnerTabs();
+    // ?owner=1 がURLに残っていると再読み込みで戻ってしまうため外す
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.has("owner")){
+        params.delete("owner");
+        var query = params.toString();
+        window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : ""));
+      }
+    } catch (e) { /* URLを書き換えられない環境ではそのままにする */ }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function renderManage(){
+    var samples = (state.ownerSamples && state.ownerSamples.length)
+      ? state.ownerSamples
+      : FALLBACK_SAMPLES;
+    els.manageCount.textContent = "登録済み " + samples.length + " 本";
+    els.manageList.innerHTML = samples.map(function(s, i){
+      var genres = (s.genres || []).join(" ／ ");
+      var sec = isFinite(s.duration_sec) ? Math.round(s.duration_sec) : null;
+      var duration = sec === null ? "--:--" : fmt(s.duration_sec) + "（" + sec + "秒）";
+      return '<li class="manage-item">' +
+        '<span class="manage-no">' + (i + 1) + "</span>" +
+        '<span><span class="manage-title">' + esc(s.title) + "</span>" +
+        (genres ? '<span class="manage-genres">' + esc(genres) + "</span>" : "") +
+        "</span>" +
+        '<span class="manage-duration">' + duration + "</span>" +
+      "</li>";
+    }).join("");
+  }
+  els.ownerTabs.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-owner-tab]") : null;
+    if (btn) setOwnerTab(btn.getAttribute("data-owner-tab"));
+  });
+  els.ownerExit.addEventListener("click", exitOwnerMode);
+
   // ---- セレクション作成モード（?pick=1、所有者用） ----
   var PICK_STORAGE_KEY = "itogenya-pick-selection-v1";
   var pickEls = null;
@@ -1199,6 +1386,13 @@
     state.clientMode = false;
     document.body.classList.remove("client-mode");
     document.body.classList.add("pick-mode");
+    if (state.owner){
+      state.ownerTab = "selection";
+      state.manageMode = false;
+      els.manageView.hidden = true;
+      els.layout.style.display = "";
+      syncOwnerTabs();
+    }
     state.all = FALLBACK_SAMPLES.slice();
     state.notes = {};
     state.genre = null; state.tags = {}; state.query = "";
@@ -1223,6 +1417,10 @@
     if (!state.pickMode) return;
     state.pickMode = false;
     document.body.classList.remove("pick-mode");
+    if (state.owner && state.ownerTab === "selection"){
+      state.ownerTab = "public";
+      syncOwnerTabs();
+    }
     if (pickEls){
       if (pickEls.panel) pickEls.panel.remove();
       if (pickEls.bar) pickEls.bar.remove();
@@ -1445,8 +1643,8 @@
   }
   function generatePickUrl(){
     if (!state.pickOrder.length) return;
-    var base = window.location.origin + window.location.pathname;
-    var url = base + "?ids=" + state.pickOrder.join(",");
+    // クライアントに送るリンクは、公開ページ（GitHub Pages）のURLで作る。
+    var url = "https://gnyito-maker.github.io/itogenya-voice-portfolio/?ids=" + state.pickOrder.join(",");
     var client = pickEls.client.value.trim();
     var msg = pickEls.msg.value.trim();
     if (client) url += "&client=" + encodeURIComponent(client);
@@ -1573,6 +1771,7 @@
     if (img.complete && img.naturalWidth === 0) hide();
     else img.addEventListener("error", hide);
   });
+  initOwnerTabs();
   load();
 })();
 </script>
