@@ -49,6 +49,14 @@
   }
 
   .profile{position:sticky;top:28px}
+  @media (min-width:901px){
+    .profile{
+      max-height:calc(100vh - 56px);overflow-y:auto;overscroll-behavior:contain;
+      scrollbar-width:thin;padding:2px 6px 16px 2px;margin:-2px -6px -16px -2px;
+    }
+    .profile::-webkit-scrollbar{width:6px}
+    .profile::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+  }
   @media (max-width:900px){.profile{position:static}}
   .profile-card{
     background:var(--paper);
@@ -85,6 +93,45 @@
     margin-top:18px;background:var(--paper-2);border:1px solid var(--line);
     border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--brown-deep);
   }
+  .inquiry{margin-top:16px}
+  body.pick-mode .inquiry{display:none}
+  .inquiry-field{margin-bottom:12px}
+  .inquiry-field label{
+    display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-soft);
+  }
+  .inquiry-field .req{
+    font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#fff;
+    background:var(--red);border-radius:999px;padding:1px 8px;line-height:1.6;
+  }
+  .inquiry-field input,.inquiry-field textarea{
+    width:100%;margin-top:5px;font-family:var(--sans);font-size:15px;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:11px;
+    padding:11px 14px;outline:none;transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .inquiry-field textarea{min-height:118px;resize:vertical;line-height:1.7}
+  .inquiry-field input::placeholder,.inquiry-field textarea::placeholder{color:var(--ink-faint)}
+  .inquiry-field input:focus,.inquiry-field textarea:focus{
+    border-color:var(--brown);box-shadow:0 0 0 3px rgba(109,74,47,.14);
+  }
+  .inquiry-field input[aria-invalid="true"],.inquiry-field textarea[aria-invalid="true"]{
+    border-color:var(--red);box-shadow:0 0 0 3px rgba(176,83,79,.14);
+  }
+  .inquiry-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0}
+  .inquiry-submit{
+    width:100%;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.06em;
+    color:#fff;background:var(--red);border:none;border-radius:999px;
+    padding:13px 28px;min-height:50px;cursor:pointer;margin-top:2px;
+    box-shadow:0 8px 18px -7px rgba(150,66,63,.6);
+    transition:background .15s ease,transform .15s ease;
+  }
+  .inquiry-submit:hover{background:var(--red-deep)}
+  .inquiry-submit:active{transform:scale(.98)}
+  .inquiry-submit:disabled{opacity:.55;cursor:default;box-shadow:none;transform:none}
+  .inquiry-status{display:none;margin-top:12px;border-radius:11px;padding:11px 14px;font-size:13.5px;line-height:1.7}
+  .inquiry-status.show{display:block}
+  .inquiry-status.success{background:#eef3e4;border:1px solid #ccd9b4;color:#42512c}
+  .inquiry-status.error{background:#fdf0ee;border:1px solid #e6c0bb;color:var(--red-deep)}
   @media (max-width:900px){
     .profile-card{padding:24px 20px 20px}
     h1{font-size:27px}
@@ -494,7 +541,26 @@
           <h2>録音機材</h2>
           <p>マイク：Audio-Technica AT4050<br>オーディオインターフェイス：Focusrite Scarlett<br>編集：Logic Pro（MacBook Pro）</p>
         </div>
-        <div class="contact">お仕事のご依頼・ご相談は、普段お使いの連絡手段からお気軽にどうぞ。</div>
+        <div class="contact">お仕事のご依頼・ご相談は、下のフォームからお気軽にどうぞ。</div>
+        <form class="inquiry" id="inquiry-form" novalidate>
+          <div class="inquiry-field">
+            <label for="inquiry-name">お名前<span class="req">必須</span></label>
+            <input id="inquiry-name" name="name" type="text" autocomplete="name" required placeholder="例：山田 太郎">
+          </div>
+          <div class="inquiry-field">
+            <label for="inquiry-email">メールアドレス<span class="req">必須</span></label>
+            <input id="inquiry-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="例：you@example.com">
+          </div>
+          <div class="inquiry-field">
+            <label for="inquiry-message">ご相談内容<span class="req">必須</span></label>
+            <textarea id="inquiry-message" name="message" required placeholder="ご依頼の内容、尺、納期などをお書きください。"></textarea>
+          </div>
+          <div class="inquiry-hp" aria-hidden="true">
+            <label>この欄は入力しないでください<input id="inquiry-hp" name="hp_field_x" type="text" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <button class="inquiry-submit" id="inquiry-submit" type="submit">送信する</button>
+          <p class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </aside>
 
@@ -1446,6 +1512,83 @@
     if (!box.checked && idx >= 0) state.pickOrder.splice(idx, 1);
     pickChanged();
   });
+
+  // ---- 問い合わせフォーム ----
+  (function initInquiryForm(){
+    var form = document.getElementById("inquiry-form");
+    if (!form) return;
+    var nameInput = document.getElementById("inquiry-name");
+    var emailInput = document.getElementById("inquiry-email");
+    var messageInput = document.getElementById("inquiry-message");
+    var hpInput = document.getElementById("inquiry-hp");
+    var submitBtn = document.getElementById("inquiry-submit");
+    var status = document.getElementById("inquiry-status");
+    var sending = false;
+
+    function setStatus(kind, text){
+      status.className = "inquiry-status show " + kind;
+      status.textContent = text;
+    }
+    function clearStatus(){
+      status.className = "inquiry-status";
+      status.textContent = "";
+    }
+    function markInvalid(input, invalid){
+      if (invalid) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+    [nameInput, emailInput, messageInput].forEach(function(input){
+      input.addEventListener("input", function(){ markInvalid(input, false); });
+    });
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if (sending) return;
+      // ハニーポットに入力がある場合はスパムとみなし、送信しない
+      if (hpInput.value.trim() !== ""){
+        form.reset();
+        setStatus("success", "ありがとうございました。内容を確認して、メールでご連絡いたします。");
+        return;
+      }
+      var name = nameInput.value.trim();
+      var email = emailInput.value.trim();
+      var message = messageInput.value.trim();
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      markInvalid(nameInput, !name);
+      markInvalid(emailInput, !emailOk);
+      markInvalid(messageInput, !message);
+      if (!name || !emailOk || !message){
+        setStatus("error", !emailOk && email
+          ? "メールアドレスの形式をご確認ください。"
+          : "必須項目をすべてご入力ください。");
+        (!name ? nameInput : (!emailOk ? emailInput : messageInput)).focus();
+        return;
+      }
+      sending = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送信中…";
+      clearStatus();
+      fetchWithTimeout(SUPABASE_URL + "/rest/v1/inquiries", {
+        method: "POST",
+        headers: {
+          "apikey": PUBLISHABLE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({ name: name, email: email, message: message })
+      }).then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        form.reset();
+        setStatus("success", "ありがとうございました。内容を確認して、メールでご連絡いたします。");
+      }).catch(function(){
+        setStatus("error", "送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。");
+      }).then(function(){
+        sending = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送信する";
+      });
+    });
+  })();
 
   els.pickEntry.addEventListener("click", initPickMode);
   els.npToggle.innerHTML = ICON_PLAY;
