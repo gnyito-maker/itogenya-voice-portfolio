@@ -658,10 +658,10 @@
   var ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg>';
 
 
-  // 公開ページでは外部への通信が遮断される場合があるため、2026-12-29 時点の
+  // 公開ページでは外部への通信が遮断される場合があるため、2026-12-31 時点の
   // 公開サンプル（情報＋音声ファイル）をページ内に同梱し、取得できないときは
   // こちらを表示・再生する。取得できるときは最新のデータを優先する。
-  var FALLBACK_SAMPLES = [{"id":1,"title":"返報性の法則","description":"","genres":["情報・教養番組","YouTube解説","Web動画"],"tags":["柔らかい","落ち着いた","正確で聞き取りやすい","アナウンサー風"],"duration_sec":29.6,"storage_path":"016.mp3","allow_download":false,"visibility":"public","sort_order":1},{"id":2,"title":"グルメ番組・うどん屋","description":"","genres":["情報番組","グルメ","番組ナレーション"],"tags":["明るい","親しみやすい","温かい"],"duration_sec":47.6,"storage_path":"017.mp3","allow_download":false,"visibility":"public","sort_order":2},{"id":3,"title":"上司","description":"","genres":["キャラクター","漫画動画","ボイスドラマ"],"tags":["中年男性","上司","威厳","落ち着いた"],"duration_sec":36.2,"storage_path":"020.mp3","allow_download":false,"visibility":"public","sort_order":3},{"id":4,"title":"マッドサイエンティスト","description":"","genres":["キャラクター","ゲーム","漫画動画"],"tags":["悪役","マッドサイエンティスト","個性的","演技"],"duration_sec":48.9,"storage_path":"019.mp3","allow_download":false,"visibility":"public","sort_order":4},{"id":5,"title":"企業VP・製造業","description":"","genres":["企業VP","会社紹介","製造業"],"tags":["落ち着いた","信頼感","重厚","正確"],"duration_sec":47,"storage_path":"004.mp3","allow_download":false,"visibility":"public","sort_order":5},{"id":6,"title":"企業紹介・採用","description":"","genres":["企業紹介","採用","会社案内"],"tags":["爽やか","前向き","温かい","親しみやすい"],"duration_sec":33.7,"storage_path":"005.mp3","allow_download":false,"visibility":"public","sort_order":6},{"id":7,"title":"サービス紹介・IT","description":"","genres":["サービス紹介","IT","Web動画"],"tags":["分かりやすい","テンポよい","親しみやすい"],"duration_sec":26.5,"storage_path":"006.mp3","allow_download":false,"visibility":"public","sort_order":7},{"id":8,"title":"CM・食品","description":"","genres":["テレビCM","食品","Web CM"],"tags":["明るい","親しみやすい","爽やか"],"duration_sec":18.6,"storage_path":"007.mp3","allow_download":false,"visibility":"public","sort_order":8},{"id":9,"title":"CM・お茶","description":"","genres":["テレビCM","高級・上質","食品"],"tags":["静か","上品","情緒的","余韻がある"],"duration_sec":21.4,"storage_path":"008.mp3","allow_download":false,"visibility":"public","sort_order":9},{"id":10,"title":"CM・自動車","description":"","genres":["テレビCM","自動車","重厚"],"tags":["力強い","重厚","疾走感"],"duration_sec":16.1,"storage_path":"009.mp3","allow_download":false,"visibility":"public","sort_order":10},{"id":11,"title":"CM・店舗案内","description":"","genres":["店舗案内","セール案内","テレビCM"],"tags":["明るい","元気","親しみやすい"],"duration_sec":15.6,"storage_path":"010.mp3","allow_download":false,"visibility":"public","sort_order":11},{"id":12,"title":"製品紹介・ロボット掃除機","description":"","genres":["製品紹介","家電","Web動画"],"tags":["分かりやすい","爽やか","親しみやすい"],"duration_sec":26.6,"storage_path":"011.mp3","allow_download":false,"visibility":"public","sort_order":12},{"id":13,"title":"ドキュメンタリー・港の朝","description":"","genres":["ドキュメンタリー","番組ナレーション","映像作品"],"tags":["静か","重厚","情緒的","余韻がある"],"duration_sec":60.2,"storage_path":"012.mp3","allow_download":false,"visibility":"public","sort_order":13},{"id":14,"title":"少年キャラクター","description":"","genres":["キャラクター","少年","アニメ・ゲーム"],"tags":["少年","元気","素直","感情の変化"],"duration_sec":36.4,"storage_path":"013.mp3","allow_download":false,"visibility":"public","sort_order":14},{"id":15,"title":"中年男性・職人","description":"","genres":["キャラクター","中年男性","漫画動画"],"tags":["中年男性","渋い","厳しい","温かい"],"duration_sec":32.8,"storage_path":"014.mp3","allow_download":false,"visibility":"public","sort_order":15},{"id":16,"title":"掛け合い・青年×中年男性","description":"","genres":["掛け合い","青年×中年男性","漫画動画"],"tags":["演じ分け","青年","中年男性","仕事場"],"duration_sec":66.6,"storage_path":"021.mp3","allow_download":false,"visibility":"public","sort_order":16},{"id":17,"title":"朗読「人生の深淵」","description":"","genres":["朗読","物語","音声作品"],"tags":["温かい","エモーショナル","会話"],"duration_sec":47.1,"storage_path":"022.mp3","allow_download":false,"visibility":"public","sort_order":17},{"id":18,"title":"朗読「奥行きの深い町」","description":"","genres":["朗読","文学","音声作品"],"tags":["静か","情緒的","語りかける","余韻がある"],"duration_sec":73.7,"storage_path":"023.mp3","allow_download":false,"visibility":"public","sort_order":18},{"id":19,"title":"朗読・織田作之助「蛍」","description":"","genres":["朗読","文学","音声作品"],"tags":["静か","重厚","情緒的"],"duration_sec":72.2,"storage_path":"024.mp3","allow_download":false,"visibility":"public","sort_order":19},{"id":20,"title":"ニュース読み","description":"","genres":["ニュース","アナウンス","情報番組"],"tags":["正確で聞き取りやすい","端正","落ち着いた"],"duration_sec":80.2,"storage_path":"025.mp3","allow_download":false,"visibility":"public","sort_order":20},{"id":21,"title":"悪役","description":"","genres":["キャラクター","悪役","ゲーム"],"tags":["悪役","冷静","威圧感","低音"],"duration_sec":32.1,"storage_path":"026.mp3","allow_download":false,"visibility":"public","sort_order":21},{"id":22,"title":"YouTube解説・寝る前のスマホ","description":"","genres":["YouTube解説","Web動画","情報・教養"],"tags":["分かりやすい","テンポよい","親しみやすい"],"duration_sec":34.2,"storage_path":"027.mp3","allow_download":false,"visibility":"public","sort_order":22}];
+  var FALLBACK_SAMPLES = [{"id":1,"title":"返報性の法則","description":"","genres":["情報・教養番組","YouTube解説","Web動画"],"tags":["柔らかい","落ち着いた","正確で聞き取りやすい","アナウンサー風"],"duration_sec":29.6,"storage_path":"016.mp3","allow_download":false,"visibility":"public","sort_order":1},{"id":2,"title":"グルメ番組・うどん屋","description":"","genres":["情報番組","グルメ","番組ナレーション"],"tags":["明るい","親しみやすい","温かい"],"duration_sec":47.6,"storage_path":"017.mp3","allow_download":false,"visibility":"public","sort_order":2},{"id":3,"title":"上司","description":"","genres":["キャラクター","漫画動画","ボイスドラマ"],"tags":["中年男性","上司","威厳","落ち着いた"],"duration_sec":36.2,"storage_path":"020.mp3","allow_download":false,"visibility":"public","sort_order":3},{"id":4,"title":"マッドサイエンティスト","description":"","genres":["キャラクター","ゲーム","漫画動画"],"tags":["悪役","マッドサイエンティスト","個性的","演技"],"duration_sec":48.9,"storage_path":"019.mp3","allow_download":false,"visibility":"public","sort_order":4},{"id":5,"title":"企業VP・製造業","description":"","genres":["企業VP","会社紹介","製造業"],"tags":["落ち着いた","信頼感","重厚","正確"],"duration_sec":47,"storage_path":"004.mp3","allow_download":false,"visibility":"public","sort_order":5},{"id":6,"title":"企業紹介・採用","description":"","genres":["企業紹介","採用","会社案内"],"tags":["爽やか","前向き","温かい","親しみやすい"],"duration_sec":33.7,"storage_path":"005.mp3","allow_download":false,"visibility":"public","sort_order":6},{"id":7,"title":"サービス紹介・IT","description":"","genres":["サービス紹介","IT","Web動画"],"tags":["分かりやすい","テンポよい","親しみやすい"],"duration_sec":26.5,"storage_path":"006.mp3","allow_download":false,"visibility":"public","sort_order":7},{"id":8,"title":"CM・食品","description":"","genres":["テレビCM","食品","Web CM"],"tags":["明るい","親しみやすい","爽やか"],"duration_sec":18.6,"storage_path":"007.mp3","allow_download":false,"visibility":"public","sort_order":8},{"id":9,"title":"CM・お茶","description":"","genres":["テレビCM","高級・上質","食品"],"tags":["静か","上品","情緒的","余韻がある"],"duration_sec":21.4,"storage_path":"008.mp3","allow_download":false,"visibility":"public","sort_order":9},{"id":10,"title":"CM・自動車","description":"","genres":["テレビCM","自動車","重厚"],"tags":["力強い","重厚","疾走感"],"duration_sec":16.1,"storage_path":"009.mp3","allow_download":false,"visibility":"public","sort_order":10},{"id":11,"title":"CM・店舗案内","description":"","genres":["店舗案内","セール案内","テレビCM"],"tags":["明るい","元気","親しみやすい"],"duration_sec":15.6,"storage_path":"010.mp3","allow_download":false,"visibility":"public","sort_order":11},{"id":12,"title":"製品紹介・ロボット掃除機","description":"","genres":["製品紹介","家電","Web動画"],"tags":["分かりやすい","爽やか","親しみやすい"],"duration_sec":26.6,"storage_path":"011.mp3","allow_download":false,"visibility":"public","sort_order":12},{"id":13,"title":"ドキュメンタリー・港の朝","description":"","genres":["ドキュメンタリー","番組ナレーション","映像作品"],"tags":["静か","重厚","情緒的","余韻がある"],"duration_sec":60.2,"storage_path":"012.mp3","allow_download":false,"visibility":"public","sort_order":13},{"id":14,"title":"少年キャラクター","description":"","genres":["キャラクター","少年","アニメ・ゲーム"],"tags":["少年","元気","素直","感情の変化"],"duration_sec":36.4,"storage_path":"013.mp3","allow_download":false,"visibility":"public","sort_order":14},{"id":15,"title":"中年男性・職人","description":"","genres":["キャラクター","中年男性","漫画動画"],"tags":["中年男性","渋い","厳しい","温かい"],"duration_sec":32.8,"storage_path":"014.mp3","allow_download":false,"visibility":"public","sort_order":15},{"id":16,"title":"掛け合い・青年×中年男性","description":"","genres":["掛け合い","青年×中年男性","漫画動画"],"tags":["演じ分け","青年","中年男性","仕事場"],"duration_sec":66.6,"storage_path":"021.mp3","allow_download":false,"visibility":"public","sort_order":16},{"id":17,"title":"朗読「人生の深淵」","description":"","genres":["朗読","物語","音声作品"],"tags":["温かい","エモーショナル","会話"],"duration_sec":45.5,"storage_path":"022.mp3","allow_download":false,"visibility":"public","sort_order":17},{"id":18,"title":"朗読「奥行きの深い町」","description":"","genres":["朗読","文学","音声作品"],"tags":["静か","情緒的","語りかける","余韻がある"],"duration_sec":71.8,"storage_path":"023.mp3","allow_download":false,"visibility":"public","sort_order":18},{"id":19,"title":"朗読・織田作之助「蛍」","description":"","genres":["朗読","文学","音声作品"],"tags":["静か","重厚","情緒的"],"duration_sec":73.4,"storage_path":"024.mp3","allow_download":false,"visibility":"public","sort_order":19},{"id":20,"title":"ニュース読み","description":"","genres":["ニュース","アナウンス","情報番組"],"tags":["正確で聞き取りやすい","端正","落ち着いた"],"duration_sec":75.6,"storage_path":"025.mp3","allow_download":false,"visibility":"public","sort_order":20},{"id":21,"title":"悪役","description":"","genres":["キャラクター","悪役","ゲーム"],"tags":["悪役","冷静","威圧感","低音"],"duration_sec":45.4,"storage_path":"026.mp3","allow_download":false,"visibility":"public","sort_order":21},{"id":22,"title":"YouTube解説・寝る前のスマホ","description":"","genres":["YouTube解説","Web動画","情報・教養"],"tags":["分かりやすい","テンポよい","親しみやすい"],"duration_sec":33.5,"storage_path":"027.mp3","allow_download":false,"visibility":"public","sort_order":22},{"id":23,"title":"老年男性","description":"","genres":["キャラクター","老年男性","漫画動画"],"tags":["老年男性","温かい","方言","穏やか"],"duration_sec":45.2,"storage_path":"028.mp3","allow_download":false,"visibility":"public","sort_order":23},{"id":24,"title":"コミカル・探偵","description":"","genres":["キャラクター","コミカル","漫画動画"],"tags":["コミカル","三枚目","演技","明るい"],"duration_sec":30.2,"storage_path":"029.mp3","allow_download":false,"visibility":"public","sort_order":24},{"id":25,"title":"観光・温泉郷","description":"","genres":["観光","地域紹介","Web動画"],"tags":["穏やか","温かい","情緒的","親しみやすい"],"duration_sec":42.8,"storage_path":"030.mp3","allow_download":false,"visibility":"public","sort_order":25},{"id":26,"title":"医療機関の案内","description":"","genres":["医療・福祉","公共機関","案内"],"tags":["穏やか","丁寧","安心感","正確"],"duration_sec":27.2,"storage_path":"031.mp3","allow_download":false,"visibility":"public","sort_order":26},{"id":27,"title":"研修・eラーニング","description":"","genres":["研修","eラーニング","教育"],"tags":["分かりやすい","丁寧","落ち着いた","正確"],"duration_sec":26.7,"storage_path":"032.mp3","allow_download":false,"visibility":"public","sort_order":27},{"id":28,"title":"情報番組・乾燥対策","description":"","genres":["情報番組","生活情報","番組ナレーション"],"tags":["明るい","親しみやすい","分かりやすい","テンポよい"],"duration_sec":24.9,"storage_path":"033.mp3","allow_download":false,"visibility":"public","sort_order":28},{"id":29,"title":"青年・日常","description":"","genres":["キャラクター","青年","漫画動画"],"tags":["青年","爽やか","優しい","日常"],"duration_sec":24.3,"storage_path":"034.mp3","allow_download":false,"visibility":"public","sort_order":29},{"id":30,"title":"青年・熱血","description":"","genres":["キャラクター","青年","アニメ・ゲーム"],"tags":["青年","熱血","力強い","感情の変化"],"duration_sec":15.7,"storage_path":"035.mp3","allow_download":false,"visibility":"public","sort_order":30},{"id":31,"title":"掛け合い・少年×中年店主","description":"","genres":["掛け合い","少年×中年男性","漫画動画"],"tags":["演じ分け","少年","中年男性","温かい"],"duration_sec":52.9,"storage_path":"036.mp3","allow_download":false,"visibility":"public","sort_order":31},{"id":32,"title":"掛け合い・青年×悪役","description":"","genres":["掛け合い","青年×悪役","ボイスドラマ"],"tags":["演じ分け","青年","悪役","時代劇"],"duration_sec":63.5,"storage_path":"037.mp3","allow_download":false,"visibility":"public","sort_order":32},{"id":33,"title":"怪談風・四〇二号室","description":"","genres":["朗読","怪談","音声作品"],"tags":["静か","不穏","語りかける","余韻がある"],"duration_sec":95.6,"storage_path":"038.mp3","allow_download":false,"visibility":"public","sort_order":33},{"id":34,"title":"新書・オーディオブック風「忘れる仕組み」","description":"","genres":["オーディオブック","新書","情報・教養"],"tags":["落ち着いた","知性的","分かりやすい"],"duration_sec":81.1,"storage_path":"039.mp3","allow_download":false,"visibility":"public","sort_order":34}];
   var FALLBACK_BY_ID = {};
   FALLBACK_SAMPLES.forEach(function(s){ FALLBACK_BY_ID[s.id] = s; });
 
@@ -684,7 +684,9 @@
     owner: false,
     ownerTab: "public",
     manageMode: false,
-    ownerSamples: null
+    ownerSamples: null,
+    catalogLive: false,
+    catalogPromise: null
   };
 
   var audio = new Audio();
@@ -786,6 +788,47 @@
       });
   }
 
+  // 公開ページ・セレクション・サンプル管理は、すべて同じ最新サンプル一覧
+  // （Supabaseから取得した公開サンプル）を使う。同梱データは取得できない
+  // ときだけの予備で、取得できたら開いている画面もその場で最新に差し替える。
+  function catalogSamples(){
+    return (state.ownerSamples && state.ownerSamples.length)
+      ? state.ownerSamples
+      : FALLBACK_SAMPLES;
+  }
+  function sampleById(id){
+    var list = catalogSamples();
+    for (var i=0;i<list.length;i++) if (list[i].id === id) return list[i];
+    return FALLBACK_BY_ID[id] || null;
+  }
+  function setCatalog(samples){
+    state.ownerSamples = samples.slice();
+    state.catalogLive = true;
+    if (state.manageMode) renderManage();
+    if (state.pickMode) refreshPickSamples();
+  }
+  function refreshPickSamples(){
+    state.all = catalogSamples().slice();
+    buildFilters();
+    applyFilters();
+    syncPickUI();
+  }
+  function ensureCatalog(){
+    if (state.catalogLive) return Promise.resolve(state.ownerSamples);
+    if (state.catalogPromise) return state.catalogPromise;
+    state.catalogPromise = api("/rest/v1/samples?select=*&visibility=eq.public&order=sort_order.asc")
+      .then(function(samples){
+        setCatalog(samples);
+        return samples;
+      })
+      .catch(function(){ return null; })
+      .then(function(result){
+        state.catalogPromise = null;
+        return result;
+      });
+    return state.catalogPromise;
+  }
+
   function showLoading(){
     els.state.innerHTML = '<div class="state"><div class="spinner"></div><p class="big">サンプルを読み込んでいます</p><p>少しお待ちください。</p></div>';
   }
@@ -797,7 +840,9 @@
   function load(){
     var params = new URLSearchParams(window.location.search);
     // クライアント専用表示: ?ids=4,5,9&client=<名前>&msg=<文>
-    // 外部通信はせず、同梱データから指定順に表示する。?s= より優先する。
+    // 指定されたサンプルをSupabaseから取得して指定順に表示する
+    // （新しく追加されたサンプルも専用リンクで聞けるように）。
+    // 取得できないときだけ同梱データで表示する。?s= より優先する。
     var idsParam = params.get("ids");
     if (idsParam !== null && idsParam.trim() !== ""){
       state.clientMode = true;
@@ -820,11 +865,31 @@
       els.samplesTitle.textContent = "おすすめサンプル";
       els.controls.hidden = true;
       els.state.innerHTML = "";
-      applyFilters();
+      // 同梱データに無い新しいサンプルが含まれる場合は、取得が終わるまで待つ
+      var hasUnknown = ids.some(function(id){ return !FALLBACK_BY_ID[id]; });
+      if (hasUnknown) showLoading();
+      else applyFilters();
+      if (ids.length){
+        api("/rest/v1/samples?select=*&visibility=eq.public&id=in.(" + ids.join(",") + ")")
+          .then(function(samples){
+            if (!state.clientMode) return;
+            var byId = {};
+            (samples || []).forEach(function(s){ byId[s.id] = s; });
+            var fresh = ids.map(function(id){ return byId[id]; }).filter(Boolean);
+            if (fresh.length) state.all = fresh;
+            els.state.innerHTML = "";
+            applyFilters();
+          })
+          .catch(function(){
+            if (!state.clientMode) return;
+            els.state.innerHTML = "";
+            applyFilters();
+          });
+      }
       return;
     }
     // セレクション作成モード（所有者用）: ?pick=1
-    // 専用URLで確実に表示できるよう、同梱サンプルから選ぶ。
+    // 公開ページと同じ最新サンプル一覧から選ぶ（取得失敗時のみ同梱データ）。
     var pickParam = params.get("pick");
     if (pickParam !== null && pickParam !== "" && pickParam !== "0" && pickParam !== "false"){
       initPickMode();
@@ -848,18 +913,19 @@
     var samplesP = selectionP.then(function(selection){
       if (selection && Array.isArray(selection.sample_ids) && selection.sample_ids.length){
         var ids = selection.sample_ids.filter(function(id){ return Number.isInteger(id); });
-        return api("/rest/v1/samples?select=*&id=in.(" + ids.join(",") + ")");
+        return api("/rest/v1/samples?select=*&visibility=eq.public&id=in.(" + ids.join(",") + ")");
       }
-      return api("/rest/v1/samples?select=*&visibility=eq.public&order=sort_order.asc");
+      return ensureCatalog().then(function(samples){
+        if (!samples) throw new Error("samples unavailable");
+        return samples;
+      });
     });
 
     Promise.all([samplesP, selectionP]).then(function(res){
       var samples = res[0] || [], selection = res[1];
       var hasSelection = selection && Array.isArray(selection.sample_ids) && selection.sample_ids.length;
-      if (!hasSelection){
-        state.ownerSamples = samples.filter(function(s){ return s.visibility === "public"; });
-        if (state.manageMode) renderManage();
-      }
+      // セレクション表示中でも、所有者タブ用に最新一覧を取得しておく
+      if (hasSelection) ensureCatalog();
       if (state.pickMode) return;
       els.state.innerHTML = "";
       if (hasSelection){
@@ -878,12 +944,12 @@
       els.controls.hidden = false;
       applyFilters();
     }).catch(function(){
-      if (!state.ownerSamples) state.ownerSamples = FALLBACK_SAMPLES.slice();
+      if (!state.catalogLive) state.ownerSamples = FALLBACK_SAMPLES.slice();
       if (state.manageMode) renderManage();
-      if (state.pickMode) return;
+      if (state.pickMode){ refreshPickSamples(); return; }
       if (FALLBACK_SAMPLES.length){
         els.state.innerHTML = "";
-        state.all = FALLBACK_SAMPLES.slice();
+        state.all = catalogSamples().slice();
         state.notes = {};
         if (slug) renderSelectionMissing();
         buildFilters();
@@ -1286,6 +1352,7 @@
       els.layout.style.display = "none";
       els.manageView.hidden = false;
       renderManage();
+      ensureCatalog();
     } else {
       state.ownerTab = "public";
       state.manageMode = false;
@@ -1317,9 +1384,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function renderManage(){
-    var samples = (state.ownerSamples && state.ownerSamples.length)
-      ? state.ownerSamples
-      : FALLBACK_SAMPLES;
+    var samples = catalogSamples();
     els.manageCount.textContent = "登録済み " + samples.length + " 本";
     els.manageList.innerHTML = samples.map(function(s, i){
       var genres = (s.genres || []).join(" ／ ");
@@ -1371,7 +1436,7 @@
       els.layout.style.display = "";
       syncOwnerTabs();
     }
-    state.all = FALLBACK_SAMPLES.slice();
+    state.all = catalogSamples().slice();
     state.notes = {};
     state.genre = null; state.tags = {}; state.query = "";
     els.search.value = "";
@@ -1389,6 +1454,8 @@
     applyFilters();
     syncPickUI();
     updatePickBarHeight();
+    // まだ最新一覧を取得できていなければ取得し、届いたら一覧を差し替える
+    ensureCatalog();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function exitPickMode(){
@@ -1415,7 +1482,7 @@
       els.selection.innerHTML = saved.selectionHtml;
       els.selection.classList.toggle("show", saved.selectionShown);
     } else {
-      state.all = FALLBACK_SAMPLES.slice(); state.notes = {};
+      state.all = catalogSamples().slice(); state.notes = {};
       state.genre = null; state.tags = {}; state.query = "";
       els.search.value = "";
       els.samplesTitle.textContent = "ボイスサンプル";
@@ -1432,7 +1499,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function togglePick(id){
-    if (!state.pickMode || !FALLBACK_BY_ID[id]) return;
+    if (!state.pickMode || !sampleById(id)) return;
     var idx = state.pickOrder.indexOf(id);
     if (idx >= 0) state.pickOrder.splice(idx, 1);
     else state.pickOrder.push(id);
@@ -1455,7 +1522,7 @@
       if (data && Array.isArray(data.ids)){
         var seen = {};
         state.pickOrder = data.ids.filter(function(id){
-          if (!Number.isInteger(id) || !FALLBACK_BY_ID[id] || seen[id]) return false;
+          if (!Number.isInteger(id) || id <= 0 || seen[id]) return false;
           seen[id] = true;
           return true;
         });
@@ -1588,7 +1655,7 @@
       pickEls.selected.innerHTML = '<li class="pick-empty">まだ選ばれていません。下のサンプルカードをタップして選んでください。</li>';
     } else {
       pickEls.selected.innerHTML = state.pickOrder.map(function(id, i){
-        var s = FALLBACK_BY_ID[id];
+        var s = sampleById(id);
         var title = s ? s.title : "";
         return "<li>" +
           '<span class="pick-no">' + (i + 1) + "</span>" +
